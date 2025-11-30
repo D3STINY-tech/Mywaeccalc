@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>GPA Calculator</title>
+    <style>
+        body {
+            font-family: Arial;
+            padding: 20px;
+        }
+        input {
+            padding: 10px;
+            margin: 5px;
+            width: 200px;
+        }
+        button {
+            padding: 10px;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Simple GPA Calculator</h2>
+
+<input id="grades" placeholder="Enter grades like: A,B,C,D,F">
+<br>
+<button onclick="calc()">Calculate GPA</button>
+
+<h3 id="result"></h3>
+
+<script>
+function calc() {
+    let input = document.getElementById('grades').value.toUpperCase().split(',');
+    let points = {A:5, B:4, C:3, D:2, F:0};
+    let total = 0;
+
+    input.forEach(g => {
+        if(points[g] !== undefined){
+            total += points[g];
+        }
+    });
+
+    let gpa = total / input.length;
+    document.getElementById('result').innerHTML = "Your GPA: " + gpa.toFixed(2);
+}
+</script>
+
+</body>
+</html>
